@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda de Rines y Llantas</title>
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        .filters {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: flex-end;
+        }
+        .filter-group {
+            flex: 1 1 200px;
+        }
+        .filter-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #555;
+        }
+        .filter-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .help-section {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .help-text {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .help-text i {
+            font-size: 40px;
+            color: #0d6efd;
+        }
+        .help-text p {
+            font-size: 18px;
+            color: #333;
+        }
+        .whatsapp-btn {
+            background-color: #25D366;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: background-color 0.3s;
+        }
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+        }
+        .whatsapp-btn i {
+            font-size: 24px;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .product-image {
+            height: 200px;
+            background-color: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 14px;
+            /* Si tuvieras imágenes reales, usarías background-image */
+        }
+        .product-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+        }
+        .product-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .product-details {
+            margin-bottom: 15px;
+            color: #666;
+        }
+        .product-details p {
+            margin: 5px 0;
+        }
+        .product-details i {
+            width: 20px;
+            color: #0d6efd;
+        }
+        .product-whatsapp {
+            background-color: #25D366;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: auto;
+            transition: background-color 0.3s;
+        }
+        .product-whatsapp:hover {
+            background-color: #128C7E;
+        }
+        .no-products {
+            text-align: center;
+            padding: 40px;
+            font-size: 18px;
+            color: #777;
+            grid-column: 1 / -1;
+        }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fas fa-car" style="color: #0d6efd;"></i> CATALOGO RINES DE LUJO</h1>
+
+        <!-- Filtros -->
+        <div class="filters">
+            <div class="filter-group">
+                <label for="inch-filter"><i class="fas fa-arrows-alt-v"></i> Pulgadas del Rin:</label>
+                <select id="inch-filter">
+                    <option value="all">Todas las pulgadas</option>
+                    <!-- Se llenará con JS -->
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="pcd-filter"><i class="fas fa-bolt"></i> PCD:</label>
+                <select id="pcd-filter">
+                    <option value="all">Todos los PCD</option>
+                    <!-- Se llenará con JS -->
+                </select>
+            </div>
+        </div>
+
+        <!-- Sección de ayuda para quien no sabe su PCD -->
+        <div class="help-section">
+            <div class="help-text">
+                <i class="fas fa-question-circle"></i>
+                <p><strong>¿No sabes qué PCD tiene tu carro?</strong><br>Escanea o haz clic en la imagen y te ayudamos por WhatsApp</p>
+            </div>
+            <a href="https://wa.me/1234567890?text=Hola%2C%20necesito%20ayuda%20para%20identificar%20el%20PCD%20de%20mi%20carro" 
+               target="_blank" 
+               class="whatsapp-btn">
+                <i class="fab fa-whatsapp"></i> Ayuda por WhatsApp
+            </a>
+        </div>
+
+        <!-- Grid de productos -->
+        <div id="product-grid" class="product-grid">
+            <!-- Se llenará con JS -->
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 Tienda de Rines - Todos los derechos reservados</p>
+    </footer>
+
+    <script>
+        // Datos de ejemplo de productos (rines)
+        const products = [
+            { id: 1, name: "RIN 13 PULGADAS CROMADO 4X100X114", inch: 13, pcd: "4x100", image: "https://i.postimg.cc/hGP0p48m/1923.jpg" },
+            { id: 2, name: "Rin Clásico 13", inch: 13, pcd: "4x100x114", image: "https://1drv.ms/i/c/e60932dde51677da/IQClygrooNMHTakaIKjdOLZbAahV0w5xz-XahCN4lH0rOdA?e=3Rl3dk" },
+            { id: 3, name: "Rin 14 Aleación", inch: 14, pcd: "4x100", image: "https://via.placeholder.com/300x200?text=Rin+14+4x100" },
+            { id: 4, name: "Rin 14 Bicolor", inch: 14, pcd:    "4x114.3", image: "https://via.placeholder.com/300x200?text=Rin+14+4x114.3" },
+            { id: 5, name: "Rin 15 Deportivo", inch: 15, pcd: "5x100", image: "https://via.placeholder.com/300x200?text=Rin+15+5x100" },
+            { id: 6, name: "Rin 15 BLAKC MACHINE", inch: 15, pcd: "5x114.3", image: "https://via.placeholder.com/300x200?text=Rin+15+5x114.3" },
+            { id: 7, name: "Rin 16 Lujo", inch: 16, pcd: "5x112", image: "https://via.placeholder.com/300x200?text=Rin+16+5x112" },
+            { id: 8, name: "Rin 16 Off-road", inch: 16, pcd: "6x139.7", image: "https://via.placeholder.com/300x200?text=Rin+16+6x139.7" },
+            { id: 9, name: "Rin 17 Black Edition", inch: 17, pcd: "5x114.3", image: "https://via.placeholder.com/300x200?text=Rin+17+5x114.3" },
+            { id: 10, name: "Rin 17 Radial", inch: 17, pcd: "5x100", image: "https://via.placeholder.com/300x200?text=Rin+17+5x100" },
+            { id: 11, name: "Rin 18 Performance", inch: 18, pcd: "5x112", image: "https://via.placeholder.com/300x200?text=Rin+18+5x112" },
+            { id: 12, name: "Rin 18 Premium", inch: 18, pcd: "5x120", image: "https://via.placeholder.com/300x200?text=Rin+18+5x120" },
+            { id: 13, name: "Rin 19 Luxe", inch: 19, pcd: "5x112", image: "https://via.placeholder.com/300x200?text=Rin+19+5x112" },
+            { id: 14, name: "Rin 19 Sport", inch: 19, pcd: "5x114.3", image: "https://via.placeholder.com/300x200?text=Rin+19+5x114.3" },
+            { id: 15, name: "Rin 20 Extreme", inch: 20, pcd: "5x120", image: "https://via.placeholder.com/300x200?text=Rin+20+5x120" },
+{ id: 16, name: "RIN 15 CROMADO", inch: 15, pcd: "4X100X114", image: "https://i.postimg.cc/hGP0p48m/1923.jpg" }
+        ];
+
+        // Número de WhatsApp (cámbialo por el tuyo, con código de país sin el +)
+        const whatsappNumber = "+573108719444"; // Ejemplo: 521234567890 para México
+
+        // Elementos del DOM
+        const inchFilter = document.getElementById('inch-filter');
+        const pcdFilter = document.getElementById('pcd-filter');
+        const productGrid = document.getElementById('product-grid');
+
+        // Función para obtener valores únicos de pulgadas y PCD
+        function getUniqueInches() {
+            const inches = [...new Set(products.map(p => p.inch))];
+            return inches.sort((a, b) => a - b);
+        }
+
+        function getUniquePCDs() {
+            return [...new Set(products.map(p => p.pcd))].sort();
+        }
+
+        // Llenar selects de filtro
+        function populateFilters() {
+            // Limpiar opciones existentes (excepto "all")
+            inchFilter.innerHTML = '<option value="all">Todas las pulgadas</option>';
+            pcdFilter.innerHTML = '<option value="all">Todos los PCD</option>';
+
+            const inches = getUniqueInches();
+            inches.forEach(inch => {
+                const option = document.createElement('option');
+                option.value = inch;
+                option.textContent = inch + '″';
+                inchFilter.appendChild(option);
+            });
+
+            const pcds = getUniquePCDs();
+            pcds.forEach(pcd => {
+                const option = document.createElement('option');
+                option.value = pcd;
+                option.textContent = pcd;
+                pcdFilter.appendChild(option);
+            });
+        }
+
+        // Generar mensaje para WhatsApp
+        function generateWhatsAppMessage(product) {
+            return `Hola, estoy interesado en el ${product.name} con medidas ${product.inch}″ y PCD ${product.pcd}. ¿Está disponible?`;
+        }
+
+        // Renderizar productos
+        function renderProducts(productsToRender) {
+            if (productsToRender.length === 0) {
+                productGrid.innerHTML = '<div class="no-products">No hay productos que coincidan con los filtros.</div>';
+                return;
+            }
+
+            let html = '';
+            productsToRender.forEach(product => {
+                const message = encodeURIComponent(generateWhatsAppMessage(product));
+                const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${message}`;
+
+                html += `
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="${product.image}" alt="${product.name}">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">${product.name}</h3>
+                            <div class="product-details">
+                                <p><i class="fas fa-arrows-alt-v"></i> Pulgadas: ${product.inch}″</p>
+                                <p><i class="fas fa-bolt"></i> PCD: ${product.pcd}</p>
+                            </div>
+                            <a href="${whatsappUrl}" target="_blank" class="product-whatsapp">
+                                <i class="fab fa-whatsapp"></i> Comprar por WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                `;
+            });
+            productGrid.innerHTML = html;
+        }
+
+        // Filtrar productos según selects
+        function filterProducts() {
+            const selectedInch = inchFilter.value;
+            const selectedPCD = pcdFilter.value;
+
+            const filtered = products.filter(product => {
+                const matchInch = selectedInch === 'all' || product.inch == selectedInch;
+                const matchPCD = selectedPCD === 'all' || product.pcd === selectedPCD;
+                return matchInch && matchPCD;
+            });
+
+            renderProducts(filtered);
+        }
+
+        // Event listeners
+        inchFilter.addEventListener('change', filterProducts);
+        pcdFilter.addEventListener('change', filterProducts);
+
+        // Inicialización
+        populateFilters();
+        renderProducts(products); // Mostrar todos al inicio
+    </script>
+</body>
+</html>
